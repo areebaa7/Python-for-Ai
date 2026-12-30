@@ -9,7 +9,7 @@ ages = {
     "alice": 25, #dict: key -> value pairs
     "bob": 30,
 }
-print(ages)
 ages["charlie"] = 35 #adds a new key-value pair to the dictionary
 print(ages)
+
 print(ages["alice"]) #prints the age of alice
