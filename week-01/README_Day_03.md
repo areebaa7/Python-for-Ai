@@ -1,126 +1,136 @@
-# Day 03 — Handling HTTP Responses
+# Day 03 — HTTP Response Handling
 
 ## Overview
 
-Today I practised retrieving data from a REST API and handling the HTTP response using Python's Requests library.
+Day 03 focused on understanding HTTP responses and retrieving structured data from a REST API using Python.
 
-The exercise uses [JSONPlaceholder](https://jsonplaceholder.typicode.com/), a testing API that provides sample data for practising API requests.
+I worked with the JSONPlaceholder API to retrieve an individual post, inspect the server response and extract specific fields from the returned JSON data.
 
-The main focus was understanding how to send a GET request, check the response status, parse JSON data and access individual fields.
+The objective was to understand how Python applications communicate with APIs and process the information returned by a server.
 
-## Code Implementation
+## Learning Objectives
 
-```python
-import requests
+- Understand how HTTP responses work.
+- Retrieve a resource using a GET request.
+- Understand the Requests Response object.
+- Inspect HTTP status codes and response headers.
+- Handle unsuccessful HTTP responses.
+- Parse JSON responses into Python objects.
+- Access specific fields from API response data.
 
-BASE_URL = "https://jsonplaceholder.typicode.com"
+## Implementation
 
-response = requests.get(
-    f"{BASE_URL}/posts/1",
-    timeout=10
-)
+Created a Python script to retrieve an individual post from the JSONPlaceholder API.
 
-response.raise_for_status()
+**API Endpoint:**
 
-conversation = response.json()
+`https://jsonplaceholder.typicode.com/posts/1`
 
-print("Conversation ID:", conversation["id"])
-print("Title:", conversation["title"])
-print("Content:", conversation["body"])
-```
+**HTTP Method:** GET
 
-## Concepts Covered
+The implementation performs the following operations:
 
-### 1. Sending a GET Request
+1. Sends a GET request to retrieve post ID 1.
+2. Sets a request timeout of 10 seconds.
+3. Checks the HTTP response using `raise_for_status()`.
+4. Parses the returned JSON data into a Python dictionary.
+5. Extracts and displays the post ID, title and content.
 
-Used `requests.get()` to retrieve a specific post from the API.
+**Python file:** `http_practice.py` (or the relevant Day 03 script containing this implementation).
 
-- `BASE_URL` stores the API's base address.
-- `/posts/1` identifies the resource to retrieve.
-- `timeout=10` limits how long the request waits for a response.
+## Concepts Learned
 
-### 2. Understanding the Response Object
+### 1. HTTP Response Object
 
-The `requests.get()` function returns a Response object containing information about the server's response.
+A response object is returned when a request is made using the Requests library.
 
-Important response attributes and methods:
+It provides access to information returned by the server, including:
 
-| Attribute / Method | Purpose |
+- Status code
+- Response headers
+- Response body
+- Request URL
+
+### 2. HTTP Status Codes
+
+HTTP status codes indicate the result of a request.
+
+| Status Code | Description |
 |---|---|
-| `response.status_code` | Returns the HTTP status code |
-| `response.headers` | Provides response headers |
-| `response.text` | Returns the response body as text |
-| `response.json()` | Parses JSON into Python data |
-| `response.url` | Returns the request URL |
-| `response.raise_for_status()` | Raises an exception for HTTP error responses |
-
-### 3. Checking HTTP Status Codes
-
-Used `response.raise_for_status()` to check whether the API returned an HTTP error.
-
-For successful responses, execution continues normally. For client errors (4xx) and server errors (5xx), Requests raises an `HTTPError` exception.
-
-Common HTTP status codes:
-
-| Status Code | Meaning |
-|---|---|
-| 200 | OK — request successful |
-| 201 | Created — resource created |
+| 200 | OK — Request successful |
+| 201 | Created — Resource created |
 | 400 | Bad Request |
 | 401 | Unauthorized |
 | 403 | Forbidden |
 | 404 | Not Found |
 | 500 | Internal Server Error |
 
-### 4. Parsing JSON Responses
+### 3. Response Error Handling
 
-Used `response.json()` to convert the JSON response body into a Python object.
+Learned how `raise_for_status()` checks HTTP responses and raises an `HTTPError` when the server returns a 4xx or 5xx status code.
 
-In this example, the API returns a JSON object, which becomes a Python dictionary.
+This helps identify failed requests before attempting to process the response data.
 
-```python
-conversation = response.json()
-```
+### 4. JSON Response Parsing
 
-### 5. Accessing Response Data
+Learned how to convert JSON response data into Python objects using the Requests library.
 
-Accessed individual fields using dictionary keys.
+A JSON object is converted into a Python dictionary, while a JSON array is converted into a list.
 
-```python
-conversation["id"]
-conversation["title"]
-conversation["body"]
-```
+### 5. Accessing API Response Fields
 
-This makes it possible to retrieve only the information required by the application.
+Practised retrieving individual values from a JSON response using dictionary keys.
 
-## Key Takeaways
+The exercise extracted:
 
-- A GET request retrieves information from an API.
-- The Requests library returns a Response object.
-- HTTP status codes indicate the result of a request.
-- `raise_for_status()` helps identify unsuccessful HTTP responses.
-- `response.json()` converts JSON data into Python objects.
-- Dictionary keys provide access to individual fields.
-- Setting a timeout helps prevent requests from waiting indefinitely.
+- Post ID
+- Post title
+- Post content
 
-## Practice Exercises
+### 6. Request Timeout
 
-1. Print the HTTP status code.
-2. Inspect the response headers.
-3. Print the complete JSON response.
-4. Change the post ID from `1` to `2` and compare the results.
-5. Try requesting a post ID that does not exist and observe the exception raised by `raise_for_status()`.
+Used a 10-second timeout to limit how long the application waits for the API response.
 
-## Tools Used
+This is important when building reliable applications that communicate with external services.
+
+## Tools and Technologies
 
 - Python
 - Requests library
-- JSONPlaceholder REST API
-- VS Code
+- JSONPlaceholder API
+- Visual Studio Code
+- Git and GitHub
 
-## Summary
+## Practice and Validation
 
-This exercise strengthened my understanding of HTTP response handling in Python. I practised retrieving a resource, checking the response status, parsing JSON and accessing individual fields.
+The following areas were covered during the exercise:
 
-These concepts are important when building reusable API clients and connecting backend applications with external services.
+- Retrieved a specific post using its ID.
+- Checked the HTTP response status.
+- Inspected response headers.
+- Parsed the JSON response.
+- Extracted selected fields from the returned data.
+- Reviewed the behaviour of HTTP error handling.
+- Explored how changing the post ID affects the returned resource.
+
+## Key Takeaways
+
+- HTTP responses provide the information required to determine whether an API request succeeded.
+- The Requests library makes it straightforward to communicate with REST APIs.
+- Status codes and response headers are useful when debugging API communication.
+- JSON parsing allows API data to be processed using Python data structures.
+- Error handling and request timeouts are important parts of reliable API development.
+
+## Resources
+
+- [Requests Documentation](https://requests.readthedocs.io/en/latest/)
+- [JSONPlaceholder](https://jsonplaceholder.typicode.com/)
+- [MDN — HTTP Response Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+
+## Note
+
+JSONPlaceholder is a testing API that provides sample resources for development and practice. It is not a production database, and its write operations are simulated.
+
+---
+
+**Day 03 completed:** Practised HTTP response handling, JSON parsing, status-code inspection and extracting structured data from a REST API.
